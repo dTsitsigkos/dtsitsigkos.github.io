@@ -9,7 +9,7 @@
 %	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 %	copies of the Software, and to permit persons to whom the Software is
 %	furnished to do so, subject to the following conditions:
-%	
+%
 %	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 %	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 %	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -17,563 +17,384 @@
 %	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 %	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 %	THE SOFTWARE.
-%	
 %
 %-----------------------------------------------------------------------------------------------------------------------------------------------%
 
-%----------------------------------------------------------------------------------------
-%	DOCUMENT DEFINITION
-%----------------------------------------------------------------------------------------
-
-% article class because we want to fully customize the page and not use a cv template
 \documentclass[a4paper,10pt]{article}
 
 %----------------------------------------------------------------------------------------
 %	FONT
 %----------------------------------------------------------------------------------------
 
-% % fontspec allows you to use TTF/OTF fonts directly
 \usepackage{fontspec}
 \defaultfontfeatures{Ligatures=TeX}
 \setmainfont{Latin Modern Sans}
 
-
-% % modified for ShareLaTeX use
-% \setmainfont[
-% SmallCapsFont = Fontin-SmallCaps.otf,
-% BoldFont = Fontin-Bold.otf,
-% ItalicFont = Fontin-Italic.otf
-% ]
-% {Fontin.otf}
-
 %----------------------------------------------------------------------------------------
 %	PACKAGES
 %----------------------------------------------------------------------------------------
-\usepackage{url}
-\usepackage{parskip} 	
 
-%other packages for formatting
+\usepackage{url}
+\usepackage{parskip}
+
 \RequirePackage{color}
 \RequirePackage{graphicx}
 \usepackage[usenames,dvipsnames]{xcolor}
 \usepackage[scale=0.9]{geometry}
 
-%tabularx environment
 \usepackage{tabularx}
-
-%for lists within experience section
 \usepackage{enumitem}
 
-% centered version of 'X' col. type
-\newcolumntype{C}{>{\centering\arraybackslash}X} 
+\newcolumntype{C}{>{\centering\arraybackslash}X}
 
-%to prevent spillover of tabular into next pages
 \usepackage{supertabular}
-\usepackage{tabularx}
 \newlength{\fullcollw}
 \setlength{\fullcollw}{0.47\textwidth}
 
-%custom \section
-\usepackage{titlesec}				
+\usepackage{titlesec}
 \usepackage{multicol}
 \usepackage{multirow}
 
-%CV Sections inspired by: 
-%http://stefano.italians.nl/archives/26
 \titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{10pt}{10pt}
+\titlespacing{\section}{0pt}{8pt}{8pt}
 
-%for publications
-\usepackage[style=authoryear,sorting=ydnt, maxbibnames=5]{biblatex}
-
-
-%Setup hyperref package, and colours for links
 \usepackage[unicode, draft=false]{hyperref}
 \definecolor{linkcolour}{rgb}{0,0.2,0.6}
-\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
-\addbibresource{citations.bib}
-\setlength\bibitemsep{1em}
+\hypersetup{
+	colorlinks,
+	breaklinks,
+	urlcolor=linkcolour,
+	linkcolor=linkcolour
+}
 
-%for social icons
 \usepackage{fontawesome5}
 
-%debug page outer frames
-%\usepackage{showframe}
+%----------------------------------------------------------------------------------------
+%	Job environment
+%----------------------------------------------------------------------------------------
 
-\DeclareNameAlias{sortname}{given-family}
-\DeclareNameAlias{default}{given-family}
-
-
-% job listing environments
-\newenvironment{jobshort}[2]
-    {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1} & \hfill &  #2 \\[3.75pt]
-    \end{tabularx}
-    }
-    {
-    }
-
-\newenvironment{joblong}[2]
-    {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1} & \hfill &  #2 \\[3.75pt]
-    \end{tabularx}
-    \begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
-    }
-    {
-    \end{itemize}
-    \end{minipage}    
-    }
-
+\newcommand{\CPP}{C++}
 \newenvironment{job}[2]
 {
 	\begin{tabularx}{\linewidth}{@{}l X r@{}}
 		\small
-		\textbf{#1} & \hfill &  #2 \\[3.75pt]
+		\textbf{#1} & \hfill & #2 \\[3pt]
 	\end{tabularx}
 	\footnotesize
-	\setlength{\parskip}{3pt} % spacing between paragraphs
-	\setlength{\parindent}{0pt} % no indentation
+	\setlength{\parskip}{2pt}
+	\setlength{\parindent}{0pt}
 }
 {
 }
 
+%----------------------------------------------------------------------------------------
+%	Compact lists
+%----------------------------------------------------------------------------------------
 
-\usepackage{enumitem}
+\setlist[itemize,1]{
+	nosep,
+	after=\strut,
+	leftmargin=1.6em,
+	itemsep=2.5pt,
+	label=•
+}
 
-% Define compact list styles
-\setlist[itemize,1]{nosep,after=\strut, leftmargin=2em, itemsep=3pt, label=•}
-\setlist[itemize,2]{nosep,after=\strut, leftmargin=2em, itemsep=2pt, label=$\circ$}
-
-
+\setlist[itemize,2]{
+	nosep,
+	after=\strut,
+	leftmargin=1.5em,
+	itemsep=1.5pt,
+	label=$\circ$
+}
 
 %----------------------------------------------------------------------------------------
 %	BEGIN DOCUMENT
 %----------------------------------------------------------------------------------------
+
 \begin{document}
-
-% non-numbered pages
-\pagestyle{empty} 
-
-%----------------------------------------------------------------------------------------
-%	TITLE
-%----------------------------------------------------------------------------------------
-
-% \begin{tabularx}{\linewidth}{ @{}X X@{} }
-% \huge{Your Name}\vspace{2pt} & \hfill \emoji{incoming-envelope} email@email.com \\
-% \raisebox{-0.05\height}\faGithub\ username \ | \
-% \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
-% \end{tabularx}
-
-\begin{tabularx}{\linewidth}{@{} C @{}}
-\Huge{Dimitris Tsitsigkos} \\[7.5pt]
-\Large{Software Engineer (PhD)} \\[7.5pt]
-
-%\href{https://gr.linkedin.com/in/dimitris-tsitsigkos}{\raisebox{-0.05\height}\faLinkedin\ dtsitsigkos} \ $|$ \ 
-%\href{https://dtsitsigkos.github.io/}{\raisebox{-0.05\height}\faGlobe \ dtsitsigkos.github.io} \ $|$ \  
-%\href{https://dblp.org/pid/163/0537.html}{\raisebox{-0.05\height}\faDatabase\ DBLP}  \ $|$ \ 
-%\href{https://scholar.google.com/citations?user=z_KVU0QAAAAJ}{\raisebox{-0.05\height}\faGraduationCap\ Google Scholar}\ $|$ \
-%\href{https://github.com/dTsitsigkos}{\raisebox{-0.05\height}\faGithub\ dtsitsigkos} \ 
-
-\href{mailto:tsitsigkosdim@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ tsitsigkosdim@gmail.com} \ $|$ \
-\href{tel:+30 6942951698}{\raisebox{-0.05\height}\faMobile \ +30 6942951698}
- \\
-\end{tabularx}
-
-%----------------------------------------------------------------------------------------
-% EXPERIENCE SECTIONS
-%----------------------------------------------------------------------------------------
-
-%Interests/ Keywords/ Summary
-%\section{Summary}
-%\small Software Engineer (PhD) with experience building data management and parallel processing systems in research environments. Strong in performance-critical C++ development and in-memory indexing, with practical experience in distributed data processing and backend engineering using Java and Python. Focused on scalable architectures, efficient algorithms, and high-performance data systems.
-
-
-\vspace{-1.2\baselineskip}
-%Experience
-\section{Work Experience}
-
-\begin{job} {Postdoctoral researcher (Data Science and Engineering team)}{Feb 2025 – Mar 2026}	
-\textbf{Archimedes Research on AI, Data Science and Algorithms, Athens, Greece} 
-
-\begin{itemize}
-
-\item Designed and implemented high-performance, in-memory multi-dimensional indices in C++, using parallelism and hardware-aware optimizations to improve query throughput and latency
-
-\item \underline{Technologies:} \textbf{C++, OpenMP, SIMD}
-\end{itemize}
-
-\end{job}
-
-
-\begin{job}{PhD fellow }{Jan 2024 – Dec 2024}
-	\textbf{Department of Computer Science \& Engineering, Univ. of Ioannina, Greece}
-	\begin{itemize}
-		
-		%\item Implemented spatial index structures in C++ for spatial join, range queries, and k-NN, using parallel algorithms and memory-efficient data partitioning to scale on multi-core systems.
-		
-		%traditional and incremental 𝑘-NN, 𝜖-range, and two different
-		%algorithms for 𝜖-distance joins
-		
-		\item Contributed to the implementation of spatial index structures in C++ for distance queries (k‑NN, range, distance joins), improving query performance compared to existing approaches
-		
-		
-		\item Contributed to the design and development of a prototype distributed spatial data management system using MPI and OpenMP, reducing memory consumption by over 55\% while improving query performance.
-		
-		\item \underline{Technologies:} \textbf{C++, OpenMP, MPI}
-		
-	\end{itemize}
 	
-\end{job}
-
-\vspace{-1\baselineskip}
-
-
-\begin{job}{PhD fellow}{Jul 2019 – Dec 2024}
-	\textbf{Information Management Systems Institute, Athena Research Center, Athens, Greece} 
+	\pagestyle{empty}
 	
-	\begin{itemize}
+	%----------------------------------------------------------------------------------------
+	%	TITLE
+	%----------------------------------------------------------------------------------------
 	
-		\item PhD Research: 
+	\begin{tabularx}{\linewidth}{@{} C @{}}
+		
+		%\Huge{\textbf{Dimitris Tsitsigkos}} \\[5pt]
+		
+		%\Large{Software Engineer (PhD)} \\[5pt]
+		
+		%\href{mailto:tsitsigkosdim@gmail.com}
+		%{\raisebox{-0.05\height}\faEnvelope\ tsitsigkosdim@gmail.com}
+		%\ $·$\ 
+		%\href{tel:+306942951698}
+		%{\raisebox{-0.05\height}\faMobile\ +30 6942951698}
+		%\\[3pt]
+		
+		%\href{https://gr.linkedin.com/in/dimitris_tsitsigkos}
+		%{\raisebox{-0.05\height}\faLinkedin\ \nolinkurl{linkedin.com/in/dimitris-tsitsigkos/}}
+		%\ $·$\ 
+		%\href{https://github.com/dTsitsigkos}
+		%{\raisebox{-0.05\height}\faGithub\ \nolinkurl{github.com/dTsitsigkos}}
+		%\ $·$\ 
+		%\href{https://dtsitsigkos.github.io/}
+		%{\raisebox{-0.05\height}\faGlobe\ \nolinkurl{dtsitsigkos.github.io}}
+		
+		%\\
+		\Huge{\textbf{Dimitris Tsitsigkos}} \\[5pt]
+		
+		\Large{Software Engineer (PhD)} \\[5pt]
+		
+		\href{mailto:tsitsigkosdim@gmail.com}
+		{\raisebox{-0.05\height}\ tsitsigkosdim@gmail.com}
+		\ \ $\bullet$\ \   
+		\href{tel:+306942951698}
+		{\raisebox{-0.05\height}\ +30 6942951698}
+		\\[3pt]
+		
+		\href{https://gr.linkedin.com/in/dimitris_tsitsigkos}
+		{\raisebox{-0.05\height}\ \nolinkurl{linkedin.com/in/dimitris-tsitsigkos/}}
+		\ \ $\bullet$\ \ 
+		\href{https://github.com/dTsitsigkos}
+		{\raisebox{-0.05\height}\ \nolinkurl{github.com/dTsitsigkos}}
+		\ \ $\bullet$\ \
+		\href{https://dtsitsigkos.github.io/}
+		{\raisebox{-0.05\height}\ \nolinkurl{dtsitsigkos.github.io}}
+		
+		\\
+		
+	\end{tabularx}
 	
+	\vspace{-0.5\baselineskip}
+	
+	
+	%----------------------------------------------------------------------------------------
+	%	WORK EXPERIENCE
+	%----------------------------------------------------------------------------------------
+	
+	\section{Work Experience}
+	
+	%----------------------------------------------------------------------------------------
+	%	POSTDOC
+	%----------------------------------------------------------------------------------------
+	
+	\begin{job}{Postdoctoral Researcher (Data Science and Engineering)}{Feb 2025 -- Mar 2026}
+		\textbf{Archimedes Research on AI, Data Science and Algorithms, Athens, Greece}
+		
 		\begin{itemize}
 			
-			\item Optimized B+-Tree Index Structures
-				\begin{itemize}
-			
-				\item Implemented BS‑tree, a gapped data‑parallel B+‑tree, and its compressed variant CBS‑tree for high-performance in-memory indexing
-			
-				\item Both BS‑tree and CBS‑tree achieved 1.5$\times$–2.5$\times$ higher throughput versus B+-trees, learned indexes, and trie-based approaches across different read and update workloads
-			
-				\item CBS‑tree uses 56\%–94\% less memory than competing indexes on compressible datasets while maintaining superior throughput
-			
-				\item Designed SIMD‑friendly node layouts, branchless search, and efficient gap handling to fully exploit data-parallel CPU features, boosting single-threaded performance and scaling across cores
-			
-			\end{itemize}
-		
-			%\item Developed data-parallel, multithreaded BS‑tree and CBS‑tree (compressed variant) for in-memory indexing, achieving up to 2.5× faster single-threaded query throughput and up to 90\% memory savings compared to conventional B+‑trees, learned indexes, and trie-based structures, while demonstrating excellent data scalability, query scalability, and multi-core performance.
-		\item Indexing and Partitioning for Non-Point Spatial Data
-		
-			\begin{itemize}
-				\item Developed two-layer space-oriented partitioning for indexing non-point spatial objects
-				
-				\item Reduced spatial join cost by $\sim$50\% compared to existing spatial indexing methods
-				
-				\item Achieved 2–3$\times$ faster range query performance vs R-trees, quad-trees and grid-based indexes
-				
-				\item Designed techniques supporting parallel spatial query processing
-			\end{itemize}
+			\item Contributed to the design and implementation of high-performance, in-memory multi-dimensional indexes in \textbf{\CPP}, using SIMD and hardware-aware optimizations to improve query throughput and memory efficiency.
 			
 			
-		\item Parallel Spatial Join Processing
-			\begin{itemize}
-				\item Implemented a parallel spatial join algorithm for rectangles using the Partition-Based Spatial Merge (PBSM)
-				
-				\item Optimized 1D/2D partitioning, sweep strategies, and data-driven parameter tuning to maximize join performance
-				
-				\item Achieved parallel spatial joins of tens of millions of rectangles in <1 s on multi-core systems, demonstrating high scalability and efficiency
-
-				
-			\end{itemize}
-	
-			%\item Implemented two-layer space-oriented partitioning for non-point spatial data, achieving ~50\% reduction in spatial join cost and 2–3× faster range query throughput compared to state-of-the-art spatial indexes (R‑trees, quad-trees, and grid-based methods), while supporting parallel processing and multi-core scalability.
-			
-			%\item Implemented a parallel in-memory spatial join framework by re-designing and tuning the PBSM (Partition-Based Spatial Merge) algorithm, including 1D/2D partitioning and sweep strategy optimization, enabling spatial joins of tens of millions of objects to complete in under one second while demonstrating excellent multi-core scalability.
-	
-		
-		
-	\end{itemize}
-		
-		\vspace{-1\baselineskip}
-		
-		\item Participated in European funding project:
-		\begin{itemize}
-		
-			\item \href{https://www.more2020.eu/}{MORE}: Management of Real-time Energy data. 
-				
-			\begin{itemize}
-				\item Built parallel continuous evaluation module in Java for sliding-window aggregations, enabling low-latency energy analytics
-				\item Implemented parallel versions of time-series analytics algorithms in Python using Dask to improve efficiency and scalability for large-scale data processing
-			
-				%\item \underline{Technologies:} \textbf{Java, Python, Dask}.
-			
-				%\item Parallel sliding-window aggregation module in Java and distributed, parallel time-series analytics in Python (Dask).
-			
-			\end{itemize}
-		\end{itemize}
-		
-		\vspace{-1\baselineskip}
-		
-		\item \underline{Technologies:} \textbf{C++, OpenMP, SIMD, Python, Dask}
-		
-	\end{itemize}
-\end{job}
-
-\vspace{-0.6\baselineskip}
-\begin{job}{Software Engineer}{Apr 2017 – Nov 2018}
-	\textbf{Hellenic Army Information Technology Support Center, Athens, Greece} 
-	
-	\begin{itemize}
-		
-		
-		\item Maintained and extended Java backend applications for internal systems, improving performance and implementing new features
-		
-		\item \underline{Technologies:} \textbf{Java, Oracle Database, JSF}.
-	\end{itemize}
-	
-\end{job}
-
-
-\begin{job}{Research Engineer}{Dec 2012 – Jun 2019}
-	\textbf{Information Management Systems Institute, Athena Research Center, Athens, Greece} 
-	
-		
-	Participated in several Greek and European funding projects, including:
-	
-	\begin{itemize}
-		
-		\item \href{https://amnesia.openaire.eu/}{Amnesia}: A platform for anonymizing relational, multi-dimensional, and hierarchical data. 
-		
-		%(Aug 2015 – Sep 2020)
-		\begin{itemize}
-			
-			\item Implemented an open-source data anonymization platform for in-memory anonymization, supporting both web and desktop applications
-			
-			\item Designed the architecture and full stack, with a Java backend providing RESTful APIs (Spring) and a web frontend using JavaScript and HTML
-			
-			\item Integrated the platform into the  \href{https://www.openaire.eu/}{OpenAIRE} ecosystem, enabling global researchers, data providers, and companies to anonymize data efficiently
-			
-			%\item \underline{Technologies:} \textbf{Java, Spring, RESTful Web Services, JavaScript}.
-			
-			%\item Built in-memory anonymization platform (Java/Spring/REST), widely used by researchers.
+			%\item \underline{Technologies:} \textbf{C++, OpenMP, SIMD}
 			
 		\end{itemize}
 		
-		\vspace{-1\baselineskip}
+	\end{job}
+	
+	\vspace{-0.4\baselineskip}
+	
+	%----------------------------------------------------------------------------------------
+	%	PHD FELLOW UOI
+	%----------------------------------------------------------------------------------------
+	
+	\begin{job}{PhD Researcher}{Jan 2024 -- Dec 2024}
+		\textbf{Department of Computer Science \& Engineering, University of Ioannina, Greece}
 		
-		\item \href{http://www.modissense.gr/}{MoDisSENSE}: A Distributed Spatio-Temporal and Textual Processing Platform for Social. 
-		
-		%(Dec 2012 – Jul 2015)
 		\begin{itemize}
-			%\item Developed distributed data processing algorithms in Java using Hadoop and HBase to analyze large-scale location data, including point-of-interest discovery and trajectory reconstruction from GPS traces.
-			%\item Built backend RESTful APIs and services with PostgreSQL for spatial data processing and recommendations.
-			%\item \underline{Technologies:} \textbf{Java, RESTful Web Services, MapReduce, Hadoop, HBase, PostgreSQL}.
 			
+			\item Implemented \textbf{\CPP} spatial indexing structures for distance queries, including k-NN, range queries, and distance joins, improving query performance compared with existing approaches.
 			
-			\item Built distributed spatio-temporal processing (Java/Hadoop/HBase) for trajectory reconstruction and POI analytics with RESTful APIs and PostgreSQL
+			\item Contributed to the design and implementation of a distributed spatial data management prototype using MPI and OpenMP, reducing memory consumption by over 55\% while improving query performance.
+			
+			%\item \underline{Technologies:} \textbf{C++, OpenMP, MPI}
 			
 		\end{itemize}
 		
-		\vspace{-1\baselineskip}
+	\end{job}
 	
-		\item \underline{Technologies:} \textbf{Java, RESTful Web Services, Spring, MapReduce, Hadoop, HBase, PostgreSQL}
+	\vspace{-0.5\baselineskip}
 	
-	\end{itemize}
-\end{job}
-
-%\begin{job}{Software Engineer (Concurrent with MSc/PhD)}{Dec 2012 – Dec 2023}
-%	\textbf{Information Management Systems Institute, Athens, Greece}
+	%----------------------------------------------------------------------------------------
+	%	PHD ATHENA
+	%----------------------------------------------------------------------------------------
 	
-%	Participated in several \underline{Greek and European funding projects}, including:
-%	\begin{itemize}
+	\begin{job}{PhD Researcher}{Jul 2019 -- Dec 2024}
+		\textbf{Information Management Systems Institute, Athena Research Center, Athens, Greece}
 		
-%		\item \href{https://www.more2020.eu/}{MORE}: Management of Real-time Energy data. 
-		
-		%(Oct 2020 – Dec 2023)		
-%		\begin{itemize}
-%			\item Built parallel continuous evaluation module in Java for sliding-window aggregations, enabling low-latency energy analytics.
-%			\item Implemented parallel and distributed versions of time-series analytics algorithms in Python using Dask to improve efficiency and scalability for large-scale data processing.
+		\begin{itemize}
+			\item \textbf{BS-tree / CBS-tree:} Implemented high-performance in-memory indexing structures in \textbf{\CPP}, using SIMD-friendly node layouts, branchless search, and efficient memory management.
 			
-			%\item \underline{Technologies:} \textbf{Java, Python, Dask}.
-		
-			%\item Parallel sliding-window aggregation module in Java and distributed, parallel time-series analytics in Python (Dask).
-		
-%		\end{itemize}
-		
-%		\vspace{-1\baselineskip}
-		
-%		\item \href{https://amnesia.openaire.eu/}{Amnesia}: A platform for anonymizing relational, multi-dimensional, and hierarchical data. 
-		
-		%(Aug 2015 – Sep 2020)
-%		\begin{itemize}
+			\item Achieved \textbf{1.5x-2.5x higher throughput} than B+-trees, learned indexes, and trie-based approaches, while reducing memory consumption by \textbf{56\%--94\%} on compressible datasets.
 			
-%			\item Implemented an open-source data anonymization platform for in-memory anonymization, supporting both web and desktop applications.
+			\item \textbf{Spatial indexing:} Developed spatial indexing and partitioning techniques in \textbf{\CPP} for non-point spatial data, improving the efficiency of spatial query processing.
 			
-%			\item Designed the architecture and full stack, with a Java backend providing RESTful APIs (Spring) and a web frontend using JavaScript and HTML.
+			\item Reduced spatial join cost by approximately \textbf{50\%} and achieved \textbf{2--3x faster range queries} compared with R-trees, quad-trees, and grid-based indexes.
 			
-%			\item Integrated the platform into the  \href{https://www.openaire.eu/}{OpenAIRE} ecosystem, making it accessible to a global community of researchers and data providers.
+			\item \textbf{Parallel spatial joins:} Implemented and optimized a parallel in-memory spatial join in \textbf{\CPP}, using the Partition-Based Spatial Merge (PBSM) approach, processing joins involving tens of millions of rectangles in \textbf{under one second} on multi-core systems.
 			
-			%\item \underline{Technologies:} \textbf{Java, Spring, RESTful Web Services, JavaScript}.
-			
-			%\item Built in-memory anonymization platform (Java/Spring/REST), widely used by researchers.
-			
-%		\end{itemize}
+			\item Developed parallel data-processing components in \textbf{Java} and \textbf{Python/Dask} for continuous evaluation, sliding-window aggregations, and large-scale time-series analytics.
+		\end{itemize}
 		
-%		\vspace{-1\baselineskip}
+	\end{job}
+	
+	
+	
+	%----------------------------------------------------------------------------------------
+	%	ARMY SOFTWARE ENGINEER
+	%----------------------------------------------------------------------------------------
+	
+	\begin{job}{Software Engineer}{Apr 2017 -- Nov 2018}
+		\textbf{Hellenic Army Information Technology Support Center, Athens, Greece}
 		
-%		\item \href{http://www.modissense.gr/}{MoDisSENSE}: A Distributed Spatio-Temporal and Textual Processing Platform for Social. 
-		
-		%(Dec 2012 – Jul 2015)
-%		\begin{itemize}
-			%\item Developed distributed data processing algorithms in Java using Hadoop and HBase to analyze large-scale location data, including point-of-interest discovery and trajectory reconstruction from GPS traces.
-			%\item Built backend RESTful APIs and services with PostgreSQL for spatial data processing and recommendations.
-			%\item \underline{Technologies:} \textbf{Java, RESTful Web Services, MapReduce, Hadoop, HBase, PostgreSQL}.
+		\begin{itemize}
+			
+			\item Maintained and extended \textbf{Java} backend applications for internal systems, implementing new features and performance improvements. 
 			
 			
-%			\item Built distributed spatio-temporal processing (Java/Hadoop/HBase) for trajectory reconstruction and POI analytics with RESTful APIs and PostgreSQL.
+		\end{itemize}
+		
+	\end{job}
+	
+	\vspace{-0.3\baselineskip}
+	
+	%----------------------------------------------------------------------------------------
+	%	ATHENA SOFTWARE ENGINEER
+	%----------------------------------------------------------------------------------------
+	
+	
+	\begin{job}{Software Engineer}{Dec 2012 -- Jun 2019}
+		\textbf{Information Management Systems Institute, Athena Research Center, Athens, Greece}
+		
+		\begin{itemize}
+			\item \textbf{Amnesia -- Data Anonymization Platform:}
+			\begin{itemize}
+				\item Implemented an open-source data anonymization platform supporting relational, multi-dimensional, and hierarchical data.
+				\item Designed and developed the \textbf{Java/Spring} backend and \textbf{REST APIs}, contributed to the JavaScript frontend, and integrated the platform with the OpenAIRE ecosystem.
+			\end{itemize}
 			
-%		\end{itemize}
-		\vspace{-1\baselineskip}
+			\item \textbf{MoDisSENSE -- Distributed Data Processing Platform:}
+			\begin{itemize}
+				\item Built distributed spatio-temporal data processing components in \textbf{Java} using \textbf{Hadoop} and \textbf{HBase} for trajectory reconstruction and point-of-interest analytics.
+				\item Developed \textbf{REST APIs} and worked with \textbf{PostgreSQL} for spatial data processing.
+			\end{itemize}
+		\end{itemize}
+	\end{job}
+	
+	
+	
+	%----------------------------------------------------------------------------------------
+	%	TECHNICAL SKILLS
+	%----------------------------------------------------------------------------------------
+	
+	\section{Technical Skills}
+	
+	\begin{tabularx}{\linewidth}{@{}l X@{}}
 		
-%		\item \underline{Technologies:} \textbf{Java, Python, RESTful Web Services, Spring, MapReduce, Hadoop, Dask, HBase, PostgreSQL.}
+		Languages: &
+		C++, Java, Python
+		\\
 		
-%	\end{itemize}
-%\end{job}
-
-%\vspace{-1\baselineskip}
-
-
-
-%----------------------------------------------------------------------------------------
-%	EDUCATION
-%----------------------------------------------------------------------------------------
-\newpage
-
-%----------------------------------------------------------------------------------------
-%	Technical Skills
-%----------------------------------------------------------------------------------------
-\section{Technical Skills}
-\begin{tabularx}{\linewidth}{@{}l X@{}}
-	Languages: &  \normalsize{C++, Java, Python
-	}\\
-	Data Management:  &  \normalsize{MySQL, PostgreSQL, PostGIS, HBase}\\ 
-	Parallel \& Distributed Systems: &  \normalsize{OpenMP, SIMD, Spark, MPI, Hadoop, Dask}\\
-	Backend \& Web: &  \normalsize{Spring, RESTful Web Services, JavaScript, JSP, JSF
-	}\\
-	Operating Systems: &  \normalsize{Ubuntu, Microsoft Windows, macOS
-	}\\
-	Other: &  \normalsize{Data management, in-memory indexing \& optimization, parallel \& distributed systems
-	}\\   
-\end{tabularx}
-
-
-\section{Education}
-
-
-\begin{job}{PhD, Data Management}{Jul 2019 – Dec 2024}
-	Department of Computer Science \& Engineering, University of Ioannina (UoI) in collaboration with Athena Research Center
+		Systems \& Parallel Computing: &
+		OpenMP, SIMD, Spark, Hadoop, Dask
+		\\
+		
+		Data Management: &
+		PostgreSQL, MySQL, PostGIS, HBase
+		\\
+		Backend \& Web: &
+		Spring, Spring Boot, REST APIs, JavaScript
+		\\
+		Development Tools: &
+		Git, CMake, Docker, CI/CD, GoogleTest
+		%\\
+		
+		%Core Areas: &
+		%Data structures, performance optimization, in-memory systems, parallel \& distributed processing
+		
+	\end{tabularx}
+	
+	%----------------------------------------------------------------------------------------
+	%	SELECTED ACHIEVEMENTS
+	%----------------------------------------------------------------------------------------
+	
+	\section{Selected Achievements}
 	
 	\begin{itemize}
-		\item Visiting Researcher (PhD Collaboration), Institute of Computer Science (Data Management research group), Johannes Gutenberg University Mainz, Germany (May 2022 – Jul 2022)
+		
+		\item \textbf{Best Research Paper Runner-Up} -- IEEE ICDE 2026.
+		
+		\item \textbf{3rd place} -- Future of Database Programming Contest, Athens (Mar 2025).
+		
+		\item Published research in data management, indexing, query processing, and parallel systems at venues including ICDE, VLDB, VLDBJ, TKDE, SIGMOD, and EDBT.
 		
 	\end{itemize}
-	\vspace{-1\baselineskip}
-	\underline{\textit{Thesis: In-memory Indexing for Parallel Processing of Single and Multi-Dimensional Queries.}}
 	
-	\underline{	Published papers in:} ICDE, VLDBJ, TKDE and SIG-SPATIAL
-\end{job}
-
-\vspace{0.2\baselineskip}
-
-
-\begin{job}{MSc, Computing Systems: Software and Hardware, Computer Science}{Nov 2012 – Sep 2016}
-	Department of Informatics and Telecommunications, National and Kapodistrian University of Athens (NKUA)
 	
-	\underline{\textit{Thesis: Complex Event Processing (CEP) for Intrusion Detection.}}	
-\end{job}
-
-\vspace{0.2\baselineskip}
-
-\begin{job}{BSc, Computer Science}{Sep 2006 – Jun 2012}
-	Department of Informatics and Telecommunications, National and Kapodistrian University of Athens (NKUA)
+	%----------------------------------------------------------------------------------------
+	%	EDUCATION
+	%----------------------------------------------------------------------------------------
 	
-	\underline{\textit{Thesis: Clustering Wikipedia resources.}}
-\end{job}
-
-
-
-
-
-
-
-
-%----------------------------------------------------------------------------------------
-%	Awards
-%----------------------------------------------------------------------------------------
-
-\section{Additional Experience \& Awards}
-
-%\begin{job}{3rd place — %\href{https://databasecontest2024.athenarc.gr/}{Future of Database Programming Contest}, Athens} {Mar 2025}	
-
-\begin{itemize}
+	\section{Education}
 	
-	\item \href{https://icde2026.github.io/awards.html}{Best Research Paper Runner-Up} — ICDE 2026
-	\item Published papers in top-tier peer-reviewed database conferences and journals (h-index: 5), including SIGMOD, VLDBJ, ICDE and EDBT
-	\item 3rd place — \href{https://databasecontest2024.athenarc.gr/}{Future of Database Programming Contest}, Athens (Mar 2025)
-	\item Program Committee member and external reviewer for 8+ international conferences and journals in data management. Distinguished PC Member, ICDE 2026
-	\item Volunteer: European Data Forum 2014, EDBT/ICDT 2023 Joint Conference, 6th ACM Europe Summer School on Data Science 2025, HDMS 2025
-\end{itemize}
+	%----------------------------------------------------------------------------------------
+	%	PHD
+	%----------------------------------------------------------------------------------------
 	
-%\end{job}
-
-
-%----------------------------------------------------------------------------------------
-%	PUBLICATIONS
-%----------------------------------------------------------------------------------------
-
-
-%\section{Selected Publications}
-
-
-%\begin{refsection}[citations.bib]
-%	\setlength\bibitemsep{0.5em}
-%	\nocite{*}
-%	\printbibliography[heading=none]
-%\end{refsection}
-
-
-%----------------------------------------------------------------------------------------
-%	Other
-%----------------------------------------------------------------------------------------
-
-%\vspace{-0.4 cm}
-%\section{Other}
-%\vspace{0.2\baselineskip}
-%\begin{tabularx}{\linewidth}{@{}l X@{}}
-%	Languages
-%	&  \normalsize{Greek (native), English (Advanced)	}\\
-	
-%	Volunteer	&  \normalsize{European Data Forum 2014, EDBT/ICDT 2023 Joint Conference, 6th ACM Europe Summer School on Data Science 2025, HDMS 2025.
+	\begin{job}{PhD, Data Management}{Jul 2019 -- Dec 2024}
+		\textbf{Department of Computer Science \& Engineering, University of Ioannina, Greece}
 		
-%	}\\ 
+		\begin{itemize}
+			
+			\item Completed in collaboration with Athena Research Center. 
+			\item Visiting Researcher, Data Management Research Group, Johannes Gutenberg University Mainz, Germany (May 2022 -- Jul 2022).
+			
+		\end{itemize}
+		
+		\vspace{-0.7\baselineskip}
+		
+		\underline{\textit{Thesis: In-memory Indexing for Parallel Processing of Single and Multi-Dimensional Queries}}
+		
+	\end{job}
+	
+	\vspace{0.1\baselineskip}
+	
+	%----------------------------------------------------------------------------------------
+	%	MSC
+	%----------------------------------------------------------------------------------------
+	
+	\begin{job}{MSc, Computing Systems: Software and Hardware, Computer Science}{Nov 2012 -- Sep 2016} 
+		\textbf{Department of Informatics and Telecommunications, National and Kapodistrian University of Athens} 
+	\end{job}
+	
+	\vspace{0.1\baselineskip}
+	
+	%----------------------------------------------------------------------------------------
+	%	BSC
+	%----------------------------------------------------------------------------------------
+	
+	\begin{job}{BSc, Computer Science}{Sep 2006 -- Jun 2012} 
+		\textbf{Department of Informatics and Telecommunications, National and Kapodistrian University of Athens} 
+	\end{job}
 	
 	
-%\end{tabularx}
-
-
-\section{External Links}
-\begin{itemize}
-	\item LinkedIn: \texttt{https://gr.linkedin.com/in/dimitris\_tsitsigkos}
-	\item Google Scholar: \texttt{https://scholar.google.com/citations?user=z\_KVU0QAAAAJ}
-	\item DBLP: \texttt{https://dblp.org/pid/163/0537.html}
-	\item GitHub: \texttt{https://github.com/dTsitsigkos}
-	\item Personal website: \texttt{https://dtsitsigkos.github.io/}
-\end{itemize}
-
-
-\section{Languages}
-%\vspace{0.2\baselineskip}
-\begin{itemize}
-	\item Greek (Native)
-	\item English (Fluent)
-\end{itemize}
-
-
-
 	
-
-
-
+	
+	
+	%----------------------------------------------------------------------------------------
+	%	LANGUAGES
+	%----------------------------------------------------------------------------------------
+	
+	\section{Languages}
+	
+	\begin{tabularx}{\linewidth}{@{}l X@{}}
+		
+		Greek: & Native \\
+		
+		English: & Fluent
+		
+	\end{tabularx}
+	
 \end{document}
+$$
